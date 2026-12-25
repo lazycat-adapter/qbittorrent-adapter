@@ -1,2 +1,8 @@
 # qbittorrent-adapter
-LazyCat adapter for qbittorrent/qbittorrent (Cloner 0db436f7889a2191b7a4944ca93fdce4c810b3e01a421fa37707a3331fc0a846)
+
+qBittorrent 下载器（从 AXY520/lazycat-autopublish 灰度迁移试点）。
+
+- **商店包名**：`cloud.lazycat.app.qbittorrent`
+- **上游项目**：https://github.com/qbittorrent/qBittorrent
+- **镜像来源**：`lscr.io/linuxserver/qbittorrent:{source_version}`（`major_offset: 1`）
+- **发布引擎**：`lazycat-adapter/lazycat-action@v1`（`compat_check: strict`）

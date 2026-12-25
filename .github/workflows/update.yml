@@ -1,0 +1,63 @@
+name: Update App for LazyCat
+run-name: ${{ (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.dry-run)) && 'LazyCat [仅检查]' || 'LazyCat [构建并送审]' }}
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/update.yml
+      - lazycat-action.yml
+      - lzc-build.yml
+      - lzc-manifest.yml
+      - lzc-deploy-params.yml
+      - package.yml
+      - icon.png
+      - content/**
+      - scripts/**
+      - tests/**
+  schedule:
+    - cron: '39 3 * * *'
+    - cron: '39 15 * * *'
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: 仅检查更新（取消勾选后构建并送审）
+        type: boolean
+        default: true
+      retry-rejected:
+        description: 修复后重试被拒绝的源版本
+        type: boolean
+        default: false
+      force-rebuild:
+        description: 打包配置改动后强制重打当前源版本
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: lazycat-adapter-${{ github.repository }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s tests -v
+
+  update:
+    needs: validate
+    uses: lazycat-adapter/lazycat-action/.github/workflows/lazycat.yml@v1
+    with:
+      config: lazycat-action.yml
+      operation: auto
+      runner: ubuntu-24.04
+      dry-run: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.dry-run) }}
+      retry-rejected: ${{ github.event_name == 'workflow_dispatch' && inputs.retry-rejected || false }}
+      force-rebuild: ${{ github.event_name == 'workflow_dispatch' && inputs.force-rebuild || false }}
+    secrets: inherit
