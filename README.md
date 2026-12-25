@@ -1,0 +1,2 @@
+# qbittorrent-adapter
+LazyCat adapter for qbittorrent/qbittorrent (Cloner 0db436f7889a2191b7a4944ca93fdce4c810b3e01a421fa37707a3331fc0a846)
