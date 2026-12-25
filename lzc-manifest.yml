@@ -12,10 +12,10 @@ application:
             password: "{{ .U.webui_password }}"
   routes:
     - /=http://bt.cloud.lazycat.app.qbittorrent.lzcapp:3044
-
 services:
   bt:
-    image: registry.lazycat.cloud/aixinyin/linuxserver/qbittorrent:f590ba857c6b16be
+    # upstream: lscr.io/linuxserver/qbittorrent:5.3.2@sha256:e09e9aa8f423cb10fbd4428bf62fb9ec5d57e6075303aedc119c4d992b1564f7
+    image: registry.lazycat.cloud/peter/linuxserver/qbittorrent:eb7af576641b0d0b
     network_mode: host
     binds:
       - /lzcapp/var/log:/config/qBittorrent/logs
@@ -30,6 +30,5 @@ services:
       - LAZYCAT_WEBUI_PASSWORD={{ .U.webui_password }}
       - LAZYCAT_INIT_WEBUI_PASSWORD_B64={{ .U.webui_password | b64enc }}
       - LAZYCAT_INIT_LOCALE_B64={{ .U.system_language | default "zh_CN" | b64enc }}
-
 ext_config:
   enable_document_access: true

@@ -1,0 +1,38 @@
+version: 2
+source:
+    kind: git
+    version: 5.3.2
+    ref: refs/tags/release-5.3.2
+    revision: 63f379494f2a95a49a977b235e5f48f06e883877
+    tag: release-5.3.2
+    application_version: 6.3.2
+fingerprint: sha256:3dff84634d7752a20cb0cac239274707eae96b1e9fb5777f2c79915f472764cc
+status: packaged
+images:
+    - id: bt
+      source_ref: lscr.io/linuxserver/qbittorrent:5.3.2@sha256:e09e9aa8f423cb10fbd4428bf62fb9ec5d57e6075303aedc119c4d992b1564f7
+      source_digest: sha256:e09e9aa8f423cb10fbd4428bf62fb9ec5d57e6075303aedc119c4d992b1564f7
+      runtime_ref: registry.lazycat.cloud/peter/linuxserver/qbittorrent:eb7af576641b0d0b
+application:
+    package: cloud.lazycat.app.qbittorrent
+    version: 6.3.2
+    lpk_sha256: 5b7fe2b10786357753537e753c27f42b7eec8febeaae803f73f7081d75965a95
+    changelog: |-
+        Upstream 6.3.2
+        - BUGFIX: Correctly update item-by-path mapping on folder renamed (glassez) #25135
+        - BUGFIX: Ignore invalid port mapping handles (jsavyasachi) #25260
+        - BUGFIX: Suppress the misleading Qt translation warning for English (pederbe) #25453
+        - BUGFIX: Fix crash when exiting after downloads complete (droplet-gag-saint) #25459
+        - BUGFIX: Query torrent and files progress with the same granularity (glassez) #25474
+        - BUGFIX: Avoid separate event loop in RaisedMessageBox static methods (glassez) #25547
+        - BUGFIX: Fix crash when merging trackers to removed torrent (savef) #25556
+        - WEBUI: Open Transfers if the saved tab is hidden (ThanhNguyxn07) #25559
+        - WEBUI: Don't expire connections mid-request (zichen0116) #25563
+        - PLUGINS: Expose TorrentOperatingMode to Lua (glassez) #25418
+        - PLUGINS: Make ShareLimitsMode fields writable by Lua plugins (glassez) #25419
+        - PLUGINS: Fix Lua functions cannot be called with some argument types (glassez) #25430
+        - PLUGINS: Expose Tag to Lua (glassez) #25431
+        - WINDOWS: NSIS: Revise "start qBittorrent on Windows startup" (Chocobo1) #25342
+        - WINDOWS: NSIS: Prevent finish page re-entrancy hang (matheusmonteiro15) #25584
+        - MACOS: Fix deletion checkbox alignment (tirlarim) #25274
+packaged_at: 2026-12-25T20:52:30.802140498Z
