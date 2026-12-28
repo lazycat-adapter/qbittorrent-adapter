@@ -1,5 +1,5 @@
 package: cloud.lazycat.app.qbittorrent
-version: 6.3.2
+version: 6.3.3
 name: qBittorrent
 description: >-
   qBittorrent 是一个用 C++ / Qt 编程的 BitTorrent 客户端，它使用 Arvid Norberg 的 libtorrent（有时称为 libtorrent-rasterbar）。
