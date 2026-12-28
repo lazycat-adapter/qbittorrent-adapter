@@ -14,6 +14,11 @@ class AdapterContractTest(unittest.TestCase):
         for rel in required:
             self.assertTrue((ROOT / rel).is_file(), f"missing {rel}")
 
+    def test_init_scripts_are_executable(self) -> None:
+        for rel in ('content/sh/init.sh', 'content/sh/migration_data.sh'):
+            mode = (ROOT / rel).stat().st_mode
+            self.assertTrue(mode & 0o111, f"{rel} must be executable (mode={oct(mode)})")
+
     def test_package_and_action_config(self) -> None:
         pkg = yaml.safe_load((ROOT / "package.yml").read_text(encoding="utf-8"))
         self.assertEqual(pkg.get("package"), 'cloud.lazycat.app.qbittorrent')
